@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Your Travel jOURNEY</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <header>
+
+        <div class="bg-white shadow-md">
+            <div class="flex justify-between items-center p-[50px]">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-plane text-blue-500 text-2xl"></i>
+                    <h1 class="font-bold text-2xl text-gray-900 hover:text-orange-400">Your Travel jOURNEY</h1>
+                </div>
+
+                <div class="flex gap-[20px] text-gray-700">
+                    <a href="home.html" class="hover:text-orange-400">Home</a>
+                    <a href="aboutus.html" class="hover:text-orange-400">About Us</a>
+                    <a href="destinations.html" class="hover:text-orange-400">Destinations</a>
+                    <a href="pricing.html" class="text-orange-400">Pricing</a>
+                </div>
+
+                <div>
+                    <button class="rounded-3xl px-4 py-2 bg-orange-400 text-white hover:bg-orange-500">Book now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&h=500&fit=crop')] bg-cover bg-center h-[45vh] relative">
+            <div class="bg-black/50 absolute w-full h-full"></div>
+            <div class="relative z-10 flex flex-col items-center justify-center h-full text-white">
+                <h5 class="text-orange-400 text-lg mb-2">Affordable Flights</h5>
+                <h1 class="font-bold text-6xl">Our Pricing</h1>
+                <p class="text-xl mt-4">Premium air travel at prices that won't break the bank</p>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-16">
+
+        <!-- Cabin Classes -->
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h5 class="text-orange-400 uppercase tracking-widest text-sm">Choose Your Experience</h5>
+                <h2 class="text-4xl font-bold mt-2 text-gray-900">Flight Classes</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+                    Whether you're looking for budget-friendly travel or ultimate luxury, we have a cabin class tailored for you.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Economy -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="bg-gray-50 p-8 text-center border-b border-gray-200">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chair text-orange-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Economy</h3>
+                        <p class="text-gray-500 text-sm mt-1">Comfortable & Affordable</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-center mb-6">
+                            <span class="text-5xl font-bold text-gray-900">$180</span>
+                            <span class="text-gray-500 text-lg">/flight</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Standard seat with recliner</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Meal & beverages included</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>23kg checked baggage</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>In-flight entertainment</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-400">
+                                <i class="fas fa-times text-gray-300"></i>
+                                <span>Priority boarding</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-400">
+                                <i class="fas fa-times text-gray-300"></i>
+                                <span>Lounge access</span>
+                            </li>
+                        </ul>
+                        <button class="w-full rounded-3xl py-3 bg-orange-400 text-white font-semibold hover:bg-orange-500 cursor-pointer">Select Economy</button>
+                    </div>
+                </div>
+
+                <!-- Business -->
+                <div class="bg-white rounded-3xl shadow-lg border-2 border-orange-400 overflow-hidden hover:shadow-xl transition-shadow relative">
+                    <div class="absolute top-6 right-6 bg-orange-400 text-white text-xs font-bold px-3 py-1 rounded-full">Popular</div>
+                    <div class="bg-orange-50 p-8 text-center border-b border-orange-200">
+                        <div class="w-16 h-16 bg-orange-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-briefcase text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">Business</h3>
+                        <p class="text-gray-500 text-sm mt-1">Premium Comfort & Space</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-center mb-6">
+                            <span class="text-5xl font-bold text-gray-900">$520</span>
+                            <span class="text-gray-500 text-lg">/flight</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Lie-flat seat with extra legroom</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Gourmet multi-course meals</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>32kg checked baggage x2</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Priority boarding & baggage</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Airport lounge access</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Premium amenity kit</span>
+                            </li>
+                        </ul>
+                        <button class="w-full rounded-3xl py-3 bg-orange-400 text-white font-semibold hover:bg-orange-500 cursor-pointer">Select Business</button>
+                    </div>
+                </div>
+
+                <!-- First Class -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="bg-gray-50 p-8 text-center border-b border-gray-200">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-crown text-orange-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900">First Class</h3>
+                        <p class="text-gray-500 text-sm mt-1">Ultimate Luxury</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-center mb-6">
+                            <span class="text-5xl font-bold text-gray-900">$1,200</span>
+                            <span class="text-gray-500 text-lg">/flight</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Private suite with closing door</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Chef-prepared dining on demand</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Unlimited baggage allowance</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Chauffeured transfer included</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>VIP lounge & spa access</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-600">
+                                <i class="fas fa-check text-orange-400"></i>
+                                <span>Dedicated flight attendant</span>
+                            </li>
+                        </ul>
+                        <button class="w-full rounded-3xl py-3 bg-orange-400 text-white font-semibold hover:bg-orange-500 cursor-pointer">Select First Class</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Route Pricing Table -->
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h5 class="text-orange-400 uppercase tracking-widest text-sm">Popular Routes</h5>
+                <h2 class="text-4xl font-bold mt-2 text-gray-900">Destination Pricing</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+                    Check out our most popular routes with all-inclusive pricing. No hidden fees.
+                </p>
+            </div>
+
+            <div class="overflow-hidden rounded-3xl shadow-lg border border-gray-200">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-orange-400 text-white">
+                            <th class="px-6 py-4 font-semibold">Destination</th>
+                            <th class="px-6 py-4 font-semibold">Economy</th>
+                            <th class="px-6 py-4 font-semibold">Business</th>
+                            <th class="px-6 py-4 font-semibold">First Class</th>
+                            <th class="px-6 py-4 font-semibold">Flight Time</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🇬🇧</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">London</p>
+                                        <p class="text-gray-500 text-sm">United Kingdom</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$420</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$980</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$2,100</td>
+                            <td class="px-6 py-5 text-gray-500">8h 20min</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🇫🇷</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Paris</p>
+                                        <p class="text-gray-500 text-sm">France</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$380</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$890</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$1,950</td>
+                            <td class="px-6 py-5 text-gray-500">7h 30min</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🇪🇸</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Barcelona</p>
+                                        <p class="text-gray-500 text-sm">Spain</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$350</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$820</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$1,800</td>
+                            <td class="px-6 py-5 text-gray-500">8h 00min</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🇯🇵</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Tokyo</p>
+                                        <p class="text-gray-500 text-sm">Japan</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$650</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$1,450</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$3,200</td>
+                            <td class="px-6 py-5 text-gray-500">12h 45min</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🇮🇹</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Rome</p>
+                                        <p class="text-gray-500 text-sm">Italy</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$380</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$910</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$2,050</td>
+                            <td class="px-6 py-5 text-gray-500">6h 15min</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🇸🇬</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Singapore</p>
+                                        <p class="text-gray-500 text-sm">Singapore</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$780</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$1,680</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$3,500</td>
+                            <td class="px-6 py-5 text-gray-500">18h 00min</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50 transition-colors">
+                            <td class="px-6 py-5">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🇦🇪</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">Dubai</p>
+                                        <p class="text-gray-500 text-sm">UAE</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$520</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$1,150</td>
+                            <td class="px-6 py-5 font-semibold text-gray-900">$2,600</td>
+                            <td class="px-6 py-5 text-gray-500">5h 30min</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Add-ons -->
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h5 class="text-orange-400 uppercase tracking-widest text-sm">Extras</h5>
+                <h2 class="text-4xl font-bold mt-2 text-gray-900">Additional Services</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 bg-gray-50 rounded-3xl border border-gray-200 hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-suitcase text-orange-400 text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">Extra Baggage</h4>
+                    <p class="text-gray-500 text-sm">From $45 per additional bag</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-3xl border border-gray-200 hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-utensils text-orange-400 text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">Premium Meals</h4>
+                    <p class="text-gray-500 text-sm">From $25 per meal</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-3xl border border-gray-200 hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dog text-orange-400 text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">Pet in Cabin</h4>
+                    <p class="text-gray-500 text-sm">From $75 per pet</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-3xl border border-gray-200 hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-wifi text-orange-400 text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-900 mb-2">Wi-Fi Pass</h4>
+                    <p class="text-gray-500 text-sm">From $12 per flight</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="bg-orange-400 rounded-3xl p-12 text-center text-white">
+            <h2 class="text-4xl font-bold mb-4">Ready to Book Your Flight?</h2>
+            <p class="text-xl mb-8 opacity-90">Lock in the best prices today — seats fill fast!</p>
+            <button class="rounded-3xl px-8 py-3 bg-white text-orange-400 font-bold text-lg hover:bg-gray-100 cursor-pointer">
+                Book Your Flight Now
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="bg-white pt-16 pb-8 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-plane text-blue-500 text-xl"></i>
+                        <h3 class="font-bold text-lg text-gray-900">Your Travel jOURNEY</h3>
+                    </div>
+                    <p class="text-gray-500 text-sm">Your trusted partner in travel since 2010.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-900">Quick Links</h4>
+                    <div class="flex flex-col gap-2 text-gray-500 text-sm">
+                        <a href="home.html" class="hover:text-orange-400">Home</a>
+                        <a href="aboutus.html" class="hover:text-orange-400">About Us</a>
+                        <a href="destinations.html" class="hover:text-orange-400">Destinations</a>
+                        <a href="pricing.html" class="hover:text-orange-400">Pricing</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-900">Contact</h4>
+                    <div class="flex flex-col gap-2 text-gray-500 text-sm">
+                        <p>info@yourtraveljourney.com</p>
+                        <p>+1 (555) 123-4567</p>
+                        <p>123 Aviation Blvd, New York</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-900">Follow Us</h4>
+                    <div class="flex gap-4 text-gray-500">
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-300 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 Your Travel jOURNEY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

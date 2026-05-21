@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <header class="relative">
+        <div class="h-[100vh] relative overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('./assests/heroplaan.jpg'); filter: blur(3px); mask-image: linear-gradient(to bottom, black 60%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-transparent"></div>
+
+            <div class="relative z-10">
+                <div class=" flex justify-between items-center p-[50px]">
+                    <div class="flex ">
+                        <img src="data:image/png;base64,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"
+                            alt="" class="w-[20px] h-[30px]">
+                        <h1 class="font-bold text-2xl hover:text-orange-400">Your Travel jOURNEY</h1>
+                    </div>
+
+                    <div class="flex  gap-[20px]">
+                        <a href="home.html" class="hover:text-orange-400">Home</a>
+                        <a href="aboutus.html" class="hover:text-orange-400">About Us</a>
+                        <a href="destinations.html" class="hover:text-orange-400">Destinations</a>
+                        <a href="pricing.html" class="hover:text-orange-400">Pricing</a>
+                    </div>
+
+                    <div>
+                        <button class="rounded-3xl px-2 py-2 bg-orange-400 text-white">Book now</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-center items-center flex-col mt-[200px]">
+                    <div class="text-white  rounded-4xl w-[200px] p-[10px]">
+                        <button class="text-white rounded-4xl w-[170px] p-[10px] bg-orange-400">Welcome Abroad</button>
+                    </div>
+
+                    <br>
+
+                    <div class="font-bold text-7xl text-white">
+                        <h1>Your Travel <span class="text-orange-400">jOURNEY</span></h1>
+                    </div>
+
+                    <br>
+
+                    <div>
+                        <h1 class="text-white text-3xl">Explore the World with Comfort and Safety</h1>
+                    </div>
+
+                    <br>
+
+                    <div class="flex gap-[20px]">
+                        <div class="text-white bg-orange-400 rounded-4xl w-[170px] p-[10px]">
+                            <button>Explore Destinations</button>
+                        </div>
+
+                        <br>
+
+                        <div>
+                            <button class="flex text-white bg-orange-400 rounded-4xl w-[120px] p-[10px]">Learn
+                                More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="height: 5px;"></div>
+
+        <div class="flex justify-center items-center flex-col mt-[200px] gap-[100px]">
+
+            <div class="flex flex-col gap-[20px] justify-center items-center">
+                <div>
+                    <h5 class="text-orange-400">About Our Company</h5>
+                </div>
+
+                <div>
+                    <h1 class="font-serif text-4xl text">Your Trusted Partner in Travel</h1>
+                </div>
+
+                <div>
+                    <h3 class="text-gray">Since 2010, Your Travel jOURNEY has been connecting people to their dream
+                        destinations. We combine <br> cutting-edge technology with exceptional service to deliver
+                        unforgettable travel
+                        experiences at affordable <span class="flex justify-center items-center">prices.</span>
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <div style="height: 100px;"></div>
+
+        <div class="flex justify-around   ">
+
+
+            <!-- CARD 1 -->
+            <div
+                class="bg-neutral-primary-soft block max-w-sm p-6 border border-gray-300 shadow-lg rounded-3xl rounded-base shadow-xs w-[300px] h-[200px]">
+                <svg xmlns="http://www.w3.org/2000/svg" w-[15px] h-[20px] viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-plane hover:bg-orange-400 rounded-4xl h-7 w-7 text-primary group-hover:text-primary-foreground transition-colors "
+                    aria-hidden="true">
+                    <path
+                        d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z">
+                    </path>
+                </svg>
+                <a href="#">
+                    <h5 class="mb-2 text-2xl font-semibold tracking-tight text-heading">Modern Fleet</h5>
+                </a>
+                <p class="mb-3 text-gray-500 text-opacity-20  text-body">State-of-the-art aircraft with the latest
+                    amenities</p>
+
+            </div>
+
+
+            <div
+                class="bg-neutral-primary-soft block max-w-sm p-6 border border-gray-300 shadow-lg rounded-3xl rounded-base shadow-xs w-[300px] h-[200px]">
+                <svg xmlns="http://www.w3.org/2000/svg" w-[15px] h-[15px] viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-shield hover:bg-orange-400 rounded-4xl h-7 w-7 text-primary group-hover:text-primary-foreground transition-colors"
+                    aria-hidden="true">
+                    <path
+                        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+                    </path>
+                </svg>
+                <a href="#">
+                    <h5 class="mb-2 text-2xl font-semibold tracking-tight text-heading">Safety First</h5>
+                </a>
+                <p class="mb-3 text-gray-500 text-opacity-20  text-body">International safety standards and trained <br>
+                    crew</p>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div
+                class="bg-neutral-primary-soft block max-w-sm p-6 border border-gray-300 shadow-lg rounded-3xl rounded-base shadow-xs w-[300px] h-[200px]">
+                <svg xmlns="http://www.w3.org/2000/svg" w-[15px] h-[15px] viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-globe hover:bg-orange-400 h-7 w-7 text-primary group-hover:text-primary-foreground transition-colors"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                    <path d="M2 12h20"></path>
+                </svg>
+
+                <a href="#">
+                    <h5 class="mb-2 text-2xl font-semibold tracking-tight text-heading">Global Reach</h5>
+                </a>
+                <p class="mb-3 text-gray-500 text-opacity-20 text-body">Fly to over 100 destinations worldwide</p>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+            <div
+                class="bg-neutral-primary-soft block max-w-sm p-6 border border-gray-300 shadow-lg rounded-3xl rounded-base shadow-xs w-[300px] h-[200px]">
+                <svg xmlns="http://www.w3.org/2000/svg" w-[15px] h-[15px] viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-clock hover:bg-orange-400 h-7 w-7 text-primary group-hover:text-primary-foreground transition-colors"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <a href="#">
+                    <h5 class="mb-2 text-2xl font-semibold tracking-tight text-heading">On-Time</h5>
+                </a>
+                <p class="mb-3 text-body text-gray-500 text-opacity-20">Industry-leading punctuality and reliability</p>
+
+            </div>
+        </div>
+
+        <div style="height: 100px;"></div>
+
+        <div class="bg-gray-100 flex  flex-col gap-[50px] py-[50px]">
+
+            <div class="text-blue-400">
+                <p>Top Destinations</p>
+            </div>
+
+            <div class="text-3xl font-bold text-black">
+                <h1>Popular Flights</h1>
+            </div>
+
+            <div class="flex ">
+
+                <button
+                    class="bg-orange-400 hover:bg-orange-400 text-white font-bold py-2 px-4 rounded flex  gap-[10px]"
+                    rounded-3xl>
+                    View All Destinations
+                </button>
+            </div>
+
+            <div class="flex gap-[20px] justify-center items-center flex-wrap">
+
+                <!-- Paris, France -->
+                <div
+                    class="bg-white block max-w-sm border border-gray-200 shadow-lg rounded-3xl w-[280px] overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-[180px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=250&fit=crop"
+                            alt="Paris"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Paris</h3>
+                            <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">France</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-1">Capital: Paris</p>
+                        <div class="flex items-center gap-1 text-gray-500 text-sm mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>2h 30min</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <p class="text-gray-400 text-sm">From</p>
+                            <p class="text-orange-400 font-bold text-xl">$180</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tokyo, Japan -->
+                <div
+                    class="bg-white block max-w-sm border border-gray-200 shadow-lg rounded-3xl w-[280px] overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-[180px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=250&fit=crop"
+                            alt="Tokyo"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Tokyo</h3>
+                            <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">Japan</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-1">Capital: Tokyo</p>
+                        <div class="flex items-center gap-1 text-gray-500 text-sm mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>12h 45min</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <p class="text-gray-400 text-sm">From</p>
+                            <p class="text-orange-400 font-bold text-xl">$650</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- London, UK -->
+                <div
+                    class="bg-white block max-w-sm border border-gray-200 shadow-lg rounded-3xl w-[280px] overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-[180px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=250&fit=crop"
+                            alt="London"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">London</h3>
+                            <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">UK</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-1">Capital: London</p>
+                        <div class="flex items-center gap-1 text-gray-500 text-sm mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>8h 20min</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <p class="text-gray-400 text-sm">From</p>
+                            <p class="text-orange-400 font-bold text-xl">$420</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rome, Italy -->
+                <div
+                    class="bg-white block max-w-sm border border-gray-200 shadow-lg rounded-3xl w-[280px] overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-[180px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400&h=250&fit=crop"
+                            alt="Rome"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Rome</h3>
+                            <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">Italy</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-1">Capital: Rome</p>
+                        <div class="flex items-center gap-1 text-gray-500 text-sm mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>6h 15min</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <p class="text-gray-400 text-sm">From</p>
+                            <p class="text-orange-400 font-bold text-xl">$380</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dubai, UAE -->
+                <div
+                    class="bg-white block max-w-sm border border-gray-200 shadow-lg rounded-3xl w-[280px] overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-[180px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&h=250&fit=crop"
+                            alt="Dubai"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg">Dubai</h3>
+                            <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">UAE</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-1">Capital: Abu Dhabi</p>
+                        <div class="flex items-center gap-1 text-gray-500 text-sm mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>5h 30min</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <p class="text-gray-400 text-sm">From</p>
+                            <p class="text-orange-400 font-bold text-xl">$520</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+       
+
+        <!-- What Our Travelers Say -->
+        <div class="py-20 px-6 bg-gray-50">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-14">
+                    <h5 class="text-orange-400 uppercase tracking-widest text-sm font-semibold">Testimonials</h5>
+                    <h2 class="text-4xl font-bold text-gray-900 mt-2">What Our Travelers Say</h2>
+                    <p class="text-gray-500 mt-4 max-w-xl mx-auto">Real stories from passengers who flew with us</p>
+                </div>
+
+                <div class="relative">
+                    <button onclick="prevSlide()" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-orange-400 hover:text-white hover:border-orange-400 transition-all cursor-pointer text-gray-600">
+                        <i class="fas fa-chevron-left text-sm"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-orange-400 hover:text-white hover:border-orange-400 transition-all cursor-pointer text-gray-600">
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </button>
+
+                    <div class="overflow-hidden mx-4">
+                        <div id="testimonialTrack" class="flex transition-transform duration-500 ease-in-out">
+
+                            <div class="min-w-full px-4">
+                                <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-14 relative max-w-2xl mx-auto min-h-[380px] flex flex-col justify-center">
+                                    <div class="absolute -top-5 left-8">
+                                        <div class="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-quote-left text-white text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-5 mt-2">
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed mb-6">
+                                        "Incredible experience from start to finish. The seats were comfortable, the crew was
+                                        exceptionally friendly, and we landed ahead of schedule. Will definitely fly again!"
+                                    </p>
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop"
+                                            alt="" class="w-12 h-12 rounded-full object-cover">
+                                        <div>
+                                            <p class="font-semibold text-gray-900 text-sm">Sophia Martinez</p>
+                                            <p class="text-gray-400 text-xs">Business Class · Paris</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="min-w-full px-4">
+                                <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-14 relative max-w-2xl mx-auto min-h-[380px] flex flex-col justify-center">
+                                    <div class="absolute -top-5 left-8">
+                                        <div class="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-quote-left text-white text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-5 mt-2">
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed mb-6">
+                                        "First time flying with Your Travel jOURNEY and I'm blown away. The check-in was seamless,
+                                        the lounge was fantastic, and the legroom in Economy was surprisingly generous."
+                                    </p>
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop"
+                                            alt="" class="w-12 h-12 rounded-full object-cover">
+                                        <div>
+                                            <p class="font-semibold text-gray-900 text-sm">James Wilson</p>
+                                            <p class="text-gray-400 text-xs">Economy · Tokyo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="min-w-full px-4">
+                                <div class="bg-white rounded-3xl shadow-lg border border-gray-200 p-14 relative max-w-2xl mx-auto min-h-[380px] flex flex-col justify-center">
+                                    <div class="absolute -top-5 left-8">
+                                        <div class="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-quote-left text-white text-sm"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-5 mt-2">
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+                                    </div>
+                                    <p class="text-gray-600 leading-relaxed mb-6">
+                                        "Our family vacation started perfectly thanks to Your Travel jOURNEY. The kids loved the
+                                        entertainment system and the staff went above and beyond to make us feel welcome."
+                                    </p>
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop"
+                                            alt="" class="w-12 h-12 rounded-full object-cover">
+                                        <div>
+                                            <p class="font-semibold text-gray-900 text-sm">Emily Chen</p>
+                                            <p class="text-gray-400 text-xs">Economy · London</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dots -->
+                <div class="flex justify-center gap-3 mt-8">
+                    <button onclick="goToSlide(0)" class="dot w-3 h-3 rounded-full bg-orange-400 cursor-pointer transition-all duration-300"></button>
+                    <button onclick="goToSlide(1)" class="dot w-3 h-3 rounded-full bg-gray-300 cursor-pointer transition-all duration-300"></button>
+                    <button onclick="goToSlide(2)" class="dot w-3 h-3 rounded-full bg-gray-300 cursor-pointer transition-all duration-300"></button>
+                </div>
+
+            </div>
+        </div>
+
+        <script>
+            let currentSlide = 0;
+            const totalSlides = 3;
+            let autoPlay;
+
+            function updateSlide() {
+                const track = document.getElementById('testimonialTrack');
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                document.querySelectorAll('.dot').forEach((dot, i) => {
+                    dot.classList.toggle('bg-orange-400', i === currentSlide);
+                    dot.classList.toggle('bg-gray-300', i !== currentSlide);
+                });
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlide();
+                resetAutoPlay();
+            }
+
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateSlide();
+                resetAutoPlay();
+            }
+
+            function goToSlide(index) {
+                currentSlide = index;
+                updateSlide();
+                resetAutoPlay();
+            }
+
+            function resetAutoPlay() {
+                clearInterval(autoPlay);
+                autoPlay = setInterval(nextSlide, 4000);
+            }
+
+            autoPlay = setInterval(nextSlide, 4000);
+        </script>
+
+        </header>
+        <footer class="bg-white pt-16 pb-8 border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-plane text-blue-500 text-xl"></i>
+                        <h3 class="font-bold text-lg text-gray-900">Your Travel jOURNEY</h3>
+                    </div>
+                    <p class="text-gray-500 text-sm">Your trusted partner in travel since 2010.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-900">Quick Links</h4>
+                    <div class="flex flex-col gap-2 text-gray-500 text-sm">
+                        <a href="home.html" class="hover:text-orange-400">Home</a>
+                        <a href="aboutus.html" class="hover:text-orange-400">About Us</a>
+                        <a href="destinations.html" class="hover:text-orange-400">Destinations</a>
+                        <a href="pricing.html" class="hover:text-orange-400">Pricing</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-900">Contact</h4>
+                    <div class="flex flex-col gap-2 text-gray-500 text-sm">
+                        <p>info@yourtraveljourney.com</p>
+                        <p>+1 (555) 123-4567</p>
+                        <p>123 Aviation Blvd, New York</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-900">Follow Us</h4>
+                    <div class="flex gap-4 text-gray-500">
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-orange-400 text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-300 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 Your Travel jOURNEY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
